@@ -30,48 +30,12 @@ while True:
             show_msg("You must enter a valid number in range 1-7 only")
             continue
 
-        if choice == 1: 
-            try:
-                render_manage_books_option()
-            except ValueError as error_msg:
-                show_msg(str(error_msg))
-                render_manage_books_option()
-
-        if choice == 2:
-            try:
-                render_manage_members_option()
-            except ValueError as error_msg:
-                show_msg(str(error_msg))
-                render_manage_members_option()
-
-        if choice == 3:
-            try:
-                render_borrow_book_option()
-            except ValueError as error_msg:
-                show_msg(str(error_msg))
-                render_borrow_book_option()
-
-        if choice == 4:
-            try:
-                render_return_book_option()
-            except ValueError as error_msg:
-                show_msg(str(error_msg))
-                render_return_book_option()
-
-        if choice == 5:
-            try:
-                render_search_option()
-            except ValueError as error_msg:
-                show_msg(str(error_msg))
-                render_search_option()
-
-        if choice == 6:
-            try:
-                render_reports_option()
-            except ValueError as error_msg:
-                show_msg(str(error_msg))
-                render_reports_option()
-
+        if choice == 1: render_manage_books_option()
+        if choice == 2: render_manage_members_option()
+        if choice == 3: render_borrow_book_option()
+        if choice == 4: render_return_book_option()
+        if choice == 5: render_search_option()
+        if choice == 6: render_reports_option()
         if choice == 7:
             show_msg("Thanks for using our Smart Library System")
             break
