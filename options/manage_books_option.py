@@ -40,9 +40,10 @@ which property that you want to update?
         return
 
     changes = {}
-
     selected_property = properties_list[property_index - 1]
-    changes[selected_property] = input(f"Enter a new value for '{selected_property}': ")
+    enter_new_value_msg = f"Enter a new value for '{selected_property}': "
+
+    changes[selected_property] = check_user_input_recursively(enter_new_value_msg, "Invalid Input: You must enter an integer number only") if selected_property == "copies" else input(enter_new_value_msg)
 
     return changes
 
