@@ -3,7 +3,7 @@ from os import path
 
 allowed_db_types = {"book": ["id", "title", "author", "category", "copies"], "member": ["id", "title", "author", "category", "copies"]}
 database_file_path = {
-    "book": "../DB/BOOKS_DATABASE.csv"
+    "book": "DB/BOOKS_DATABASE.csv"
 }
 
 def add_DB_row(DB_type, data):
