@@ -3,18 +3,20 @@ from utils.utils import check_user_input, show_msg, check_user_input_recursively
 from uuid import uuid4 as uid
 
 def add_new_book():
-    book_data = {
-        "id": uid(),
-        "title": input("Enter a book title: "),
-        "author": input("Enter a book author: "),
-        "category": input("Enter a book category: "),
-    }
-    book_data["copies"] = check_user_input_recursively("How many books do you have?: ", "Invalid Input: You must enter an integer number only")
+    try:
+        book_data = {
+            "id": uid(),
+            "title": input("Enter a book title: "),
+            "author": input("Enter a book author: "),
+            "category": input("Enter a book category: "),
+        }
+        book_data["copies"] = check_user_input_recursively("How many books do you have?: ", "Invalid Input: You must enter an integer number only")
 
-    response = add_DB_row("book", book_data)
+        response = add_DB_row("book", book_data)
 
-    show_msg(response)
-    render_manage_books_option()
+        show_msg(response)
+        render_manage_books_option()
+    except:pass
 
 def render_allowed_properties_to_update():
     msg = f"""
@@ -48,33 +50,37 @@ which property that you want to update?
     return changes
 
 def edit_book(book_id=""):
-    if not book_id : 
-        book_id = input("Enter book ID: ")
-
+    try:
         if not book_id : 
-            show_msg("you must enter the book ID")
-            edit_book()
-            return
+            book_id = input("Enter book ID: ")
 
-    changes = render_allowed_properties_to_update()
-    if not changes: return
+            if not book_id : 
+                show_msg("you must enter the book ID")
+                edit_book()
+                return
 
-    response = edit_DB_row("book", book_id, changes)
+        changes = render_allowed_properties_to_update()
+        if not changes: return
 
-    show_msg(response)
-    edit_book(book_id)
+        response = edit_DB_row("book", book_id, changes)
+
+        show_msg(response)
+        edit_book(book_id)
+    except: pass
 
 def delete_book():
-    book_id = input("Enter book ID: ")
-    if not book_id : 
-        show_msg("you must enter a book id")
-        delete_book()
-        return
+    try:
+        book_id = input("Enter book ID: ")
+        if not book_id : 
+            show_msg("you must enter a book id")
+            delete_book()
+            return
 
-    response = delete_DB_row("book", book_id)
-    
-    show_msg(response)
-    render_manage_books_option()
+        response = delete_DB_row("book", book_id)
+        
+        show_msg(response)
+        render_manage_books_option()
+    except: pass
 
 def render_manage_books_option():
     try:
