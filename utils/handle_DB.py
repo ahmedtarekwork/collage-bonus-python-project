@@ -1,16 +1,36 @@
 from csv import DictReader, DictWriter
 from os import path
 
-allowed_db_types = {"book": ["id", "title", "author", "category", "copies"], "member": ["id", "title", "author", "category", "copies"]}
-database_file_path = {
-    "book": "DB/BOOKS_DATABASE.csv"
+allowed_db_types = {"book": ["id", "title", "author", "category", "copies"], "member": ["id", "name", "phone", "current_borrowed_books"]}
+database_file_paths = {
+    "book": "DB/BOOKS_DATABASE.csv",
+    "member": "DB/MEMBERS_DATABASE.csv"
 }
+
+def get_single_row_from_DB(DB_type, id):
+    data = get_DB_data(DB_type)
+
+    if not data: return
+
+    for item in data:
+        if item["id"] == id: return item
+
+def get_DB_data(DB_type):
+    DB_type = DB_type.strip()
+    database_path = database_file_paths[DB_type]
+
+    try:
+        with open(database_path) as db:
+            db.seek(0)
+            return list(DictReader(db))
+    except FileNotFoundError:
+        print(f"{DB_type} Database has some problems right now, try again later")
 
 def add_DB_row(DB_type, data):
     DB_type = DB_type.strip()
-    data = dict(list(filter(lambda pairs: pairs[1], data.items())))
+    data = dict(list(filter(lambda pairs: pairs[1] if type(pairs[1]) != list else True, data.items())))
     data_keys_length = len(list(data.keys()))
-    database_path = database_file_path[DB_type]
+    database_path = database_file_paths[DB_type]
 
     if DB_type not in allowed_db_types:
         return "ERROR: You must choose a valid DATABASE type only to insert in it"
@@ -36,7 +56,7 @@ def edit_DB_row(DB_type, id, data):
     DB_type = DB_type.strip()
     data = dict(list(filter(lambda pairs: pairs[1], data.items())))
 
-    database_path = database_file_path[DB_type]
+    database_path = database_file_paths[DB_type]
 
     books = []
     selected_book = None
@@ -59,8 +79,6 @@ def edit_DB_row(DB_type, id, data):
         if key not in allowed_db_types[DB_type]: 
             return f"ERROR: '{key}' isn't assign to the '{DB_type}' schema"
 
-
-
     with open(database_path, "r") as db:
         db.seek(0)
         books = list(DictReader(db))
@@ -82,7 +100,7 @@ def edit_DB_row(DB_type, id, data):
 
 def delete_DB_row(DB_type, id):
     DB_type = DB_type.strip()
-    database_path = database_file_path[DB_type]
+    database_path = database_file_paths[DB_type]
 
     if DB_type not in allowed_db_types:
         return "ERROR: You must choose a valid DATABASE type only to insert in it"
