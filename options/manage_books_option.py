@@ -9,8 +9,9 @@ def add_new_book():
             "title": input("Enter a book title: "),
             "author": input("Enter a book author: "),
             "category": input("Enter a book category: "),
+            "borrowing_count": "0"
         }
-        book_data["copies"] = check_user_input_recursively("How many books do you have?: ", "Invalid Input: You must enter an integer number only")
+        book_data["copies"] = str(check_user_input_recursively("How many books do you have?: ", "Invalid Input: You must enter an integer number only"))
 
         response = add_DB_row("book", book_data)
 

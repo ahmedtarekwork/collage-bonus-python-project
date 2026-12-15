@@ -1,13 +1,14 @@
 from utils.handle_DB import add_DB_row, get_DB_data, get_single_row_from_DB
 from utils.utils import check_user_input, show_msg, check_user_input_recursively
 from uuid import uuid4 as uid
+import json
 
 def add_new_member():
     try:
         member_data = {
             "id": uid(),
             "name": input("Enter the member name: "),
-            "current_borrowed_books": []
+            "current_borrowed_books": json.dumps([])
         }
         member_data["phone"] = check_user_input_recursively("Enter the member phone: ", "Invalid Input: You must enter an integer phone number only")
 
@@ -22,36 +23,33 @@ def get_member_current_borrowed_books():
         member_id = input("Enter member ID: ")
 
         if not member_id: 
-            print("Member ID is required")
-            get_member_current_borrowed_books()
+            show_msg("Member ID is required")
+            return get_member_current_borrowed_books()
 
-        members_list = get_DB_data("member")
-        selected_member = None
-
-        for member in members_list: 
-            if member["id"] == member_id:
-                selected_member = member
-                break
+        selected_member = get_single_row_from_DB("member", member_id)
 
         if not selected_member:
-            print("member with given ID not found")
+            show_msg("member with given ID not found")
             return render_manage_members_option()
 
-        books_list = selected_member["current_borrowed_books"].replace("[", "").replace("]", "").split(",")
+        books_list = json.loads(selected_member["current_borrowed_books"])
 
-        for i, bookID in enumerate(books_list): 
-            book_data = get_single_row_from_DB('book', bookID.strip())
-            msg = f"{str(i + 1)}- "
+        if not len(books_list): show_msg("This user doesn't have any borrowed books yet")
+        else:
+            print("\n")
+            for i, bookID in enumerate(books_list): 
+                book_data = get_single_row_from_DB('book', bookID.strip())
+                msg = f"{str(i + 1)}- "
 
-            if not book_data: 
-                msg += "book with given ID not found"
-                continue
+                if not book_data: 
+                    msg += "book with given ID not found"
+                    continue
 
-            msg += book_data['title']
-            print(msg)
+                msg += book_data['title']
+                print(msg)
 
         render_manage_members_option()
-    except: pass
+    except FileNotFoundError: render_manage_members_option() 
 
 def render_manage_members_option():
     try:

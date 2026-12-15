@@ -2,7 +2,7 @@ from csv import DictReader, DictWriter
 from os import path
 from utils.utils import show_msg
 
-allowed_db_types = {"book": ["id", "title", "author", "category", "copies"], "member": ["id", "name", "phone", "current_borrowed_books"]}
+allowed_db_types = {"book": ["id", "title", "author", "category", "copies", "borrowing_count"], "member": ["id", "name", "phone", "current_borrowed_books"]}
 database_file_paths = {
     "book": "DB/BOOKS_DATABASE.csv",
     "member": "DB/MEMBERS_DATABASE.csv"
@@ -17,7 +17,7 @@ def get_single_row_from_DB(DB_type, id):
 
         for item in data:
             if item["id"] == id: return item
-    except: pass
+    except FileNotFoundError: raise FileNotFoundError()
 
 def get_DB_data(DB_type):
     DB_type = DB_type.strip()
@@ -29,6 +29,7 @@ def get_DB_data(DB_type):
             return list(DictReader(db))
     except FileNotFoundError:
         DB_not_found_error_msg(DB_type)
+        raise FileNotFoundError()
 
 def add_DB_row(DB_type, data):
     DB_type = DB_type.strip()
