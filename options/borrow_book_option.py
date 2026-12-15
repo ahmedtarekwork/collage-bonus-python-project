@@ -1,11 +1,7 @@
-from utils.utils import show_msg
+from utils.utils import show_msg, check_empty_value
 from utils.handle_DB import get_single_row_from_DB, edit_DB_row
 import json
-
-def check_empty_value(value, msg):
-    if not value:
-        show_msg(msg)
-        return True
+from datetime import date
 
 def render_borrow_book_option():
     try:
@@ -22,10 +18,18 @@ def render_borrow_book_option():
         if not book: return show_msg("ERROR: Book with given ID not found")
 
         member_books = json.loads(member["current_borrowed_books"])
+
+        if book_id in map(lambda book: book["book_id"], member_books): return show_msg("You already borrowed this book, You can't borrow it again")
+
         if len(member_books) >= 3: return show_msg(f"You have {len(member_books)} books, maximum is 3, return some books to borrow this book")
 
-        response = edit_DB_row("member", member_id,{"current_borrowed_books": json.dumps([*member_books, book_id] if len(member_books) else [book_id])})
+        if not int(book["copies"]): return show_msg("لإhere aren't any available copies from this book, come again later")
 
+        borrowed_book_info = {"book_id": book_id, "borrow_date": str(date.today())}
+        response = edit_DB_row("member", member_id,{"current_borrowed_books": json.dumps([*member_books, borrowed_book_info] if len(member_books) else [borrowed_book_info])})
         show_msg("book borrowed successfully" if response.startswith("SUCCESS") else response)
-    except ValueError as error_msg: show_msg(str(error_msg))
+
+        edit_DB_row("book", book_id,{"borrowing_count": int(book["borrowing_count"]) + 1, "copies": int(book["copies"]) - 1})
+
+    except ValueError: show_msg("something went wrong in DATABASE after you borrowed the book")
     except FileNotFoundError: pass

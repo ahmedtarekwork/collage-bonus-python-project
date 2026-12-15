@@ -1,20 +1,10 @@
-id,title,author,category,copies,borrowing_count
-
-a30dc55b-aead-4995-96fa-4ca7768b75ea,Ahmed Is Hero,the Upper,sci-fi,5,0
-
-5eb27336-155b-497c-9945-e2838a2e9cea,I hate MATHEMATICS,MARWAN_ASHRAF,horror,2222,0
-
-44a87911-3522-4e93-b03a-6b507987e75a,I HATE PHYSICS,AHMED_TAREK,SCI-FI,55,0
-
-1aeee895-13c4-4e1b-b5c6-4b477abc2357,I hate my job,rider: Ahmed Tarek,romantic,0,0
-
-23a8be2b-c1f7-4426-91bb-322fdc8f857c,hi,Ahmed Tarek (Me),novel,22,0
-
-83c95960-5138-46d0-bac0-948d6977c75b,asdf,asdf,asdf,1,0
-
-7befe0d5-b73f-44c9-a410-8a3aa4646659,asdf,asdf,asdf,5,0
-
-87d8070a-6aa1-4e05-a91a-0b5f9c945e40,test,ahmed,horror,5,0
-
-d8aba16b-3cbd-490d-ae86-5951eb924640,test,test,test,0,0
-
+id,title,author,category,copies,borrowing_count
+a30dc55b-aead-4995-96fa-4ca7768b75ea,Ahmed Is Hero,the Upper,sci-fi,5,0
+5eb27336-155b-497c-9945-e2838a2e9cea,I hate MATHEMATICS,MARWAN_ASHRAF,horror,2222,0
+44a87911-3522-4e93-b03a-6b507987e75a,I HATE PHYSICS,AHMED_TAREK,SCI-FI,55,0
+1aeee895-13c4-4e1b-b5c6-4b477abc2357,I hate my job,rider: Ahmed Tarek,romantic,0,0
+23a8be2b-c1f7-4426-91bb-322fdc8f857c,hi,Ahmed Tarek (Me),novel,22,0
+83c95960-5138-46d0-bac0-948d6977c75b,asdf,asdf,asdf,1,0
+7befe0d5-b73f-44c9-a410-8a3aa4646659,asdf,asdf,asdf,5,0
+87d8070a-6aa1-4e05-a91a-0b5f9c945e40,test,ahmed,horror,5,0
+d8aba16b-3cbd-490d-ae86-5951eb924640,test,test,test,1,1

@@ -1,3 +1,8 @@
+def check_empty_value(value, msg):
+    if not value:
+        show_msg(msg)
+        return True
+
 def show_msg(msg): 
     print(f"""
 {"-" * len(msg)}

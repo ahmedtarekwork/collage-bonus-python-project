@@ -1,4 +1,4 @@
-from utils.handle_DB import add_DB_row, get_DB_data, get_single_row_from_DB
+from utils.handle_DB import add_DB_row, get_single_row_from_DB
 from utils.utils import check_user_input, show_msg, check_user_input_recursively
 from uuid import uuid4 as uid
 import json
@@ -37,8 +37,8 @@ def get_member_current_borrowed_books():
         if not len(books_list): show_msg("This user doesn't have any borrowed books yet")
         else:
             print("\n")
-            for i, bookID in enumerate(books_list): 
-                book_data = get_single_row_from_DB('book', bookID.strip())
+            for i, book in enumerate(books_list): 
+                book_data = get_single_row_from_DB('book', book["book_id"].strip())
                 msg = f"{str(i + 1)}- "
 
                 if not book_data: 

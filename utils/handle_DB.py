@@ -64,8 +64,8 @@ def edit_DB_row(DB_type, id, data):
 
         database_path = database_file_paths[DB_type]
 
-        books = []
-        selected_book = None
+        rows = []
+        selected_row = None
 
         data_keys_length = len(list(data.keys()))
 
@@ -87,24 +87,25 @@ def edit_DB_row(DB_type, id, data):
 
         with open(database_path) as db:
             db.seek(0)
-            books = list(DictReader(db))
+            rows = list(DictReader(db))
 
-        for book in books: 
-            if book["id"] == id: selected_book = book
+        for row in rows: 
+            if row["id"] == id: selected_row = row
 
-        if not selected_book: return "ERROR 404: item with given ID not found"
+        if not selected_row: return "ERROR 404: item with given ID not found"
 
-        selected_book = {**selected_book, **data}
-        books = map(lambda book: selected_book if book["id"] == id else book, books)
+        selected_row = {**selected_row, **data}
+        rows = map(lambda row: selected_row if row["id"] == id else row, rows)
 
         with open(database_path, "w") as db:
             writer = DictWriter(db, fieldnames=allowed_db_types[DB_type])
             writer.writeheader()
-            writer.writerows(books)
+            writer.writerows(rows)
 
         return "SUCCESS: data updated successfully, You can make another update"
     except FileNotFoundError:
         DB_not_found_error_msg(DB_type)
+        raise FileNotFoundError()
 
 def delete_DB_row(DB_type, id):
     try:
