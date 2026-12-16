@@ -10,9 +10,14 @@ def show_msg(msg):
 {"-" * len(msg)}
 """)
 
-def check_user_input(input_msg, error_msg = "invalid input, please try again with correct value"):
+def check_user_input(input_msg, range, error_msg = "invalid input, please try again with correct value"):
     try:
-        return int(input(input_msg))
+        choice =  int(input(input_msg))
+
+        if choice > range[1] or choice <= (range[0] - 1):
+            raise ValueError(f"You must enter a valid number in range {str(range[0])}-{str(range[1])} only"                ) 
+
+        return choice
     except ValueError:
       raise ValueError(error_msg)
 

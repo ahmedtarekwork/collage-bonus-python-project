@@ -24,11 +24,7 @@ while True:
 """)
 
     try:
-        choice = check_user_input("Choose: ", "You must enter a valid number in range 1-7 only")
-
-        if choice > 7 or choice <= 0:
-            show_msg("You must enter a valid number in range 1-7 only")
-            continue
+        choice = check_user_input("Choose: ", [1, 7], "You must enter a valid number in range 1-7 only")
 
         if choice == 1: render_manage_books_option()
         if choice == 2: render_manage_members_option()

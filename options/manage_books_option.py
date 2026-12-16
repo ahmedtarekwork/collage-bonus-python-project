@@ -32,7 +32,7 @@ which property that you want to update?
     print(msg)
 
     error_msg = f"you must enter number in range 1-{len(properties_list)+1}"
-    property_index = check_user_input("choice: ", error_msg)
+    property_index = check_user_input("choice: ", [1, len(properties_list)+1], error_msg)
     if property_index > len(properties_list) + 1 or property_index <= 0: 
         show_msg(error_msg)
         render_allowed_properties_to_update()
@@ -103,7 +103,7 @@ def render_manage_books_option():
         3. delete a Book
         4. Return to the main menu
 """)
-        choice = check_user_input("Choose: ", "You must enter a valid number in range 1-4 only")
+        choice = check_user_input("Choose: ", [1,4], "You must enter a valid number in range 1-4 only")
 
         if choice == 1: add_new_book()
         if choice == 2: edit_book()

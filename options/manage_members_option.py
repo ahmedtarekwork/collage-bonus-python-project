@@ -62,7 +62,7 @@ def render_manage_members_option():
         3. Return to the main menu
 """)
 
-        choice = check_user_input("Choose: ", "You must enter a valid number in range 1-3 only")
+        choice = check_user_input("Choose: ", [1, 3], "You must enter a valid number in range 1-3 only")
 
         if choice == 1: add_new_member()
         if choice == 2: get_member_current_borrowed_books()
