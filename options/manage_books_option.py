@@ -1,7 +1,7 @@
-from utils.handle_DB import allowed_db_types, add_DB_row, edit_DB_row, delete_DB_row
+from utils.handle_DB import allowed_db_types, add_DB_row, edit_DB_row, delete_DB_row, get_DB_data
 from utils.utils import check_user_input, show_msg, check_user_input_recursively
 from uuid import uuid4 as uid
-
+import json
 def add_new_book():
     try:
         book_data = {
@@ -78,10 +78,20 @@ def delete_book():
             return
 
         response = delete_DB_row("book", book_id)
-        
         show_msg(response)
+
+        members_list = get_DB_data("member")
+        # I'd like to use higher order functions insted of nested loops but nested loops is required in the project PDF
+        for i, member in enumerate(members_list):
+            member_books_list = json.loads(member["current_borrowed_books"])
+            for book in member_books_list: 
+                if book["book_id"] == book_id: 
+                    new_books_list = list(filter(lambda book: book["book_id"] != book_id, member_books_list))
+                    print(edit_DB_row("member", members_list[i]["id"], {"current_borrowed_books": json.dumps(new_books_list)}))
+                    break
+
         render_manage_books_option()
-    except: pass
+    except : pass
 
 def render_manage_books_option():
     try:

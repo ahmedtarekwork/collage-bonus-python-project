@@ -29,7 +29,7 @@ def render_borrow_book_option():
         response = edit_DB_row("member", member_id,{"current_borrowed_books": json.dumps([*member_books, borrowed_book_info] if len(member_books) else [borrowed_book_info])})
         show_msg("book borrowed successfully" if response.startswith("SUCCESS") else response)
 
-        edit_DB_row("book", book_id,{"borrowing_count": int(book["borrowing_count"]) + 1, "copies": int(book["copies"]) - 1})
+        edit_DB_row("book", book_id,{"borrowing_count": int(book["borrowing_count"]) + 1, "copies": str(int(book["copies"]) - 1)})
 
     except ValueError: show_msg("something went wrong in DATABASE after you borrowed the book")
     except FileNotFoundError: pass

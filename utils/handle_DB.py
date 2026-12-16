@@ -89,10 +89,12 @@ def edit_DB_row(DB_type, id, data):
             db.seek(0)
             rows = list(DictReader(db))
 
+
         for row in rows: 
             if row["id"] == id: selected_row = row
 
         if not selected_row: return "ERROR 404: item with given ID not found"
+
 
         selected_row = {**selected_row, **data}
         rows = map(lambda row: selected_row if row["id"] == id else row, rows)

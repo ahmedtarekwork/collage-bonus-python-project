@@ -1,2 +1,2 @@
 id,name,phone,current_borrowed_books
-2e58ad38-439c-4c23-a3b6-d5955b1eeee4,Ahmed Tarek,1284059026,[]
+2e58ad38-439c-4c23-a3b6-d5955b1eeee4,Ahmed Tarek,1284059026,"[{""book_id"": ""87d8070a-6aa1-4e05-a91a-0b5f9c945e40"", ""borrow_date"": ""2026-12-16""}]"
