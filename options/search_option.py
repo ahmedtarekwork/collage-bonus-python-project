@@ -38,4 +38,3 @@ def render_search_option():
         if choice == 3: searchBy("author")
     except ValueError as error_msg:
             show_msg(str(error_msg))
-            render_search_option()

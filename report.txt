@@ -1,0 +1,12 @@
+=========Smart Library System========
+
+1. asdf: 1
+2. asdf: 1
+3. Ahmed Is Hero: 0
+4. I hate MATHEMATICS: 0
+5. I HATE PHYSICS: 0
+6. I hate my job: 0
+7. hi: 0
+__________________________________
+
+total fines: 0 EGP
