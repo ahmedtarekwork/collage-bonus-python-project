@@ -2,7 +2,7 @@ from csv import DictReader, DictWriter
 from os import path
 from utils.utils import show_msg
 
-allowed_db_types = {"book": ["id", "title", "author", "category", "copies", "borrowing_count"], "member": ["id", "name", "phone", "current_borrowed_books"]}
+allowed_db_types = {"book": ["id", "title", "author", "category", "copies", "borrowing_count"], "member": ["id", "name", "phone", "current_borrowed_books", "total_fines"]}
 database_file_paths = {
     "book": "DB/BOOKS_DATABASE.csv",
     "member": "DB/MEMBERS_DATABASE.csv"

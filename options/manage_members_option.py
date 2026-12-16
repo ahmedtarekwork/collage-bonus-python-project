@@ -8,7 +8,8 @@ def add_new_member():
         member_data = {
             "id": uid(),
             "name": input("Enter the member name: "),
-            "current_borrowed_books": json.dumps([])
+            "current_borrowed_books": json.dumps([]),
+            "total_fines": "0"
         }
         member_data["phone"] = check_user_input_recursively("Enter the member phone: ", "Invalid Input: You must enter an integer phone number only")
 
