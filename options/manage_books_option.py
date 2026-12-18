@@ -28,7 +28,7 @@ which property that you want to update?
     properties_list = list(filter(lambda property: property != "id", allowed_db_types["book"]))
     for i, property in enumerate(properties_list): 
         msg += f"{str(i + 1)}. {property}\n"
-    msg += "5- go back"
+    msg += f"{len(properties_list) + 1}- go back"
     print(msg)
 
     error_msg = f"you must enter number in range 1-{len(properties_list)+1}"
@@ -66,6 +66,8 @@ def edit_book(book_id=""):
         response = edit_DB_row("book", book_id, changes)
 
         show_msg(response)
+
+        if response.startswith("ERROR 404"): return render_manage_books_option()
         edit_book(book_id)
     except: pass
 

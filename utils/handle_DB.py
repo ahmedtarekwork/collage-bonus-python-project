@@ -7,7 +7,8 @@ database_file_paths = {
     "book": "DB/BOOKS_DATABASE.csv",
     "member": "DB/MEMBERS_DATABASE.csv"
 }
-DB_not_found_error_msg = lambda DB_type: show_msg(f"'{DB_type}' Database has some problems right now, try again later")
+def DB_not_found_error_msg(DB_type):
+    show_msg(f"'{DB_type}' Database has some problems right now, try again later")
 
 def get_single_row_from_DB(DB_type, id):
     try:
@@ -143,3 +144,4 @@ def delete_DB_row(DB_type, id):
         return "SUCCESS: row removed successfully, You can make another remove operation"
     except FileNotFoundError:
         DB_not_found_error_msg(DB_type)
+        raise FileNotFoundError()

@@ -8,9 +8,6 @@ from options.return_book_option import render_return_book_option
 from options.search_option import render_search_option
 from options.reports_option import render_reports_option
 
-books = []
-members = []
-
 while True:
     print("""===== Smart Library =====
 

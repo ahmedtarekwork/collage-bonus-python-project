@@ -7,19 +7,21 @@ def searchBy(term):
     if term not in allowed_search_terms: return f"'{term}' term isn't allowed"
 
     books = get_DB_data("book")
-
     filtered_books = list(filter(lambda book: search_str.lower() in book[term].lower(), books))
+
+    if not len(filtered_books): 
+        show_msg("No matched result with your search")
+        # 'retrun' statment not for returning data, it will return None, but just for termenate the remaining function code
+        return render_search_option()
 
     result = """
     ====== Search Result ======
 """
 
-    if not len(filtered_books): return show_msg("No matched result with your search")
     for i, book in enumerate(filtered_books):
         result += f"{i + 1}. ID: {book["id"]}  -  NAME: {book["title"]}\n"
 
     print(result + "\n")
-
 
 def render_search_option():
     print("""
@@ -37,4 +39,6 @@ def render_search_option():
         if choice == 2: searchBy("category")
         if choice == 3: searchBy("author")
     except ValueError as error_msg:
-            show_msg(str(error_msg))
+        show_msg(str(error_msg))
+        render_search_option()
+    except FileNotFoundError: render_search_option()
